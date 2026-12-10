@@ -883,25 +883,46 @@ h2 em,h3 em,.why .head h2 span,.svc .head h2 span{color:var(--ink)!important;bac
 @media (max-width:760px){.pgrid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:420px){.pgrid{gap:12px}.pcard{padding:40px 14px 16px}.plogo{height:70px}.plogo img{max-height:46px;max-width:86%}.pcard b{font-size:13px}}
 
-/* ===== team ===== */
+/* ===== team: a different blob shape on each card ===== */
+@keyframes hbmorph{0%,100%{border-radius:62% 38% 46% 54%/48% 58% 42% 52%}33%{border-radius:44% 56% 60% 40%/56% 44% 56% 44%}66%{border-radius:55% 45% 38% 62%/40% 52% 48% 60%}}
+.team{--lav:linear-gradient(165deg,#F1F1FE 0%,#E2E3FB 45%,#D0D3F6 100%)}
 .team .tgrid{grid-template-columns:repeat(5,1fr);gap:14px;margin-top:28px}
-.team .tcard{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:24px 22px;border:0;border-radius:22px;background:#F6F6F9;font-weight:400;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.team .tcard{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-height:236px;padding:28px 22px 24px;border:0;border-radius:24px;background:#F6F6F9;font-weight:400;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
 .team .tcard:hover{transform:translateY(-4px);box-shadow:0 20px 36px -22px rgba(0,0,0,.3)}
-.team .tav{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:#141414;color:#fff;font:700 16px/1 var(--display);letter-spacing:.04em}
+.team .tcard>div{margin-top:auto}
+.team .tav{position:relative;width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:#141414;color:#fff;font:700 16px/1 var(--display);letter-spacing:.04em;transition:border-radius .8s,transform .6s cubic-bezier(.2,.7,.2,1)}
 .team .tcard b{display:block;font:700 18px/1.25 var(--display);letter-spacing:-.02em;color:var(--ink)}
 .team .trole{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.team .t-s1,.team .t-s2,.team .t-band{position:absolute;z-index:-1;pointer-events:none;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+/* 1 · CEO (black card): glowing blob and dashed outline coming in from the top-right */
 .team .tcard.lead{background:#141414}
 .team .lead b{color:#fff}
 .team .lead .trole{color:rgba(255,255,255,.72)}
 .team .lead .tav{background:#fff;color:#141414}
+.team .t-a .t-s1{right:-34%;top:-30%;width:92%;aspect-ratio:1/.95;background:linear-gradient(165deg,rgba(226,227,252,.34),rgba(208,211,246,.1));border-radius:64% 0 52% 48%/72% 0 34% 28%}
+.team .t-a .t-s2{right:-22%;top:-22%;width:74%;aspect-ratio:1;border:1.5px dashed rgba(255,255,255,.22);border-radius:44% 56% 60% 40%/56% 44% 56% 44%;animation:hvspin 60s linear infinite}
+.team .t-a:hover .t-s1{transform:translate(-6%,6%)}
+/* 2 · blob rising from the bottom-right corner */
+.team .t-b .t-s1{right:-30%;bottom:-36%;width:84%;aspect-ratio:1;background:var(--lav);border-radius:64% 36% 52% 48%/58% 42% 58% 42%}
+.team .t-b:hover .t-s1{transform:translate(-7%,-7%)}
+/* 3 · lavender band with a soft wavy edge across the top */
+.team .t-band{left:0;right:0;top:0;height:46%}
+.team .t-band svg{display:block;width:100%;height:100%}
+.team .t-c:hover .t-band{transform:translateY(4%)}
+/* 4 · avatar cut into a blob, with a lavender blob behind it */
+.team .t-d .tav{width:60px;height:58px;border-radius:60% 40% 55% 45%/55% 50% 50% 45%}
+.team .t-d .tav::before{content:"";position:absolute;z-index:-1;inset:-8px -14px -14px -6px;background:var(--lav);border-radius:44% 56% 60% 40%/56% 44% 56% 44%;translate:10px 10px;transition:translate .8s cubic-bezier(.2,.7,.2,1)}
+.team .t-d:hover .tav{border-radius:45% 55% 40% 60%/50% 45% 55% 50%}
+.team .t-d:hover .tav::before{translate:14px 4px}
+/* 5 · lavender halo and a slowly turning dashed orbit around the avatar */
+.team .t-e .tav::before{content:"";position:absolute;z-index:-1;inset:-16px;background:var(--lav);border-radius:62% 38% 46% 54%/48% 58% 42% 52%;animation:hbmorph 12s ease-in-out infinite}
+.team .t-e .tav::after{content:"";position:absolute;z-index:-1;inset:-26px;border:1.5px dashed rgba(20,20,20,.18);border-radius:44% 56% 60% 40%/56% 44% 56% 44%;animation:hvspin 40s linear infinite}
+.team .t-e .tav{margin:14px 0 0 14px}
 @media (max-width:1050px){.team .tgrid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){.team .tgrid{grid-template-columns:1fr 1fr}.team .tcard.lead{grid-column:1/-1}}
-@media (max-width:520px){.team .tgrid{grid-template-columns:1fr;gap:10px}.team .tcard{flex-direction:row;align-items:center;gap:16px;padding:16px 18px}.team .tav{width:48px;height:48px;font-size:15px}}
-
-/* ===== contact without the form ===== */
-.contact .offices{margin-top:0}
-.contact-grid{align-items:end}
-@media (max-width:900px){.contact .offices{margin-top:10px}}
+@media (max-width:520px){.team .tgrid{grid-template-columns:1fr;gap:10px}.team .tcard{flex-direction:row;align-items:center;gap:20px;min-height:0;padding:22px 20px}.team .tcard>div{margin-top:0}.team .tav{width:48px;height:48px;font-size:15px}.team .t-d .tav{width:52px;height:50px;margin-right:10px}.team .t-e .tav{margin:12px 16px 12px 12px}
+  .team .t-band{top:0;bottom:0;left:0;right:auto;width:92px;height:auto;background:var(--lav);border-radius:0 62% 48% 0/0 52% 58% 0}.team .t-band svg{display:none}}
+@media (prefers-reduced-motion:reduce){.team .t-a .t-s2,.team .t-e .tav::before,.team .t-e .tav::after{animation:none}}
 
 /* ===== dark-mode devices: keep the same light design (fixes faded text) ===== */
 @media (prefers-color-scheme:dark){
@@ -1193,62 +1214,19 @@ h2 em,h3 em,.why .head h2 span,.svc .head h2 span{color:var(--ink)!important;bac
     <div class="depts team rv">
       <h3>Our team</h3>
       <ul class="tgrid">
-        <li class="tcard lead"><span class="tav" aria-hidden="true">NU</span><div><b>Najeeb Ullah</b><span class="trole">CEO / Director</span></div></li>
-        <li class="tcard"><span class="tav" aria-hidden="true">AU</span><div><b>Asad Ullah</b><span class="trole">Director &#8211; Operations &amp; Supply Chain</span></div></li>
-        <li class="tcard"><span class="tav" aria-hidden="true">AU</span><div><b>Ahmed Ullah</b><span class="trole">Director &#8211; Sales / Business Development</span></div></li>
-        <li class="tcard"><span class="tav" aria-hidden="true">KK</span><div><b>Khushal Khan</b><span class="trole">Director &#8211; Admin / HR &amp; Regulatory Affairs</span></div></li>
-        <li class="tcard"><span class="tav" aria-hidden="true">MJ</span><div><b>Murtaza Jamal</b><span class="trole">Director &#8211; Technical / Project</span></div></li>
+        <li class="tcard t-a lead"><span class="t-s1" aria-hidden="true"></span><span class="t-s2" aria-hidden="true"></span><span class="tav" aria-hidden="true">NU</span><div><b>Najeeb Ullah</b><span class="trole">CEO / Director</span></div></li>
+        <li class="tcard t-b"><span class="t-s1" aria-hidden="true"></span><span class="tav" aria-hidden="true">AU</span><div><b>Asad Ullah</b><span class="trole">Director &#8211; Operations &amp; Supply Chain</span></div></li>
+        <li class="tcard t-c"><span class="t-band"><svg viewBox="0 0 240 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F1FE"/><stop offset="1" stop-color="#D6D8F7"/></linearGradient></defs><path d="M0 0H240V74C196 104 140 66 92 84S26 104 0 86Z" fill="url(#tw)"/></svg></span><span class="tav" aria-hidden="true">AU</span><div><b>Ahmed Ullah</b><span class="trole">Director &#8211; Sales / Business Development</span></div></li>
+        <li class="tcard t-d"><span class="tav" aria-hidden="true">KK</span><div><b>Khushal Khan</b><span class="trole">Director &#8211; Admin / HR &amp; Regulatory Affairs</span></div></li>
+        <li class="tcard t-e"><span class="tav" aria-hidden="true">MJ</span><div><b>Murtaza Jamal</b><span class="trole">Director &#8211; Technical / Project</span></div></li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="sec contact" id="contact">
-  <div class="wrap">
-    <div class="kicker rv">Contact</div>
-    <h2 class="rv">Tell us what your <em>facility needs</em></h2>
-    <p class="intro rv">Our team usually replies within a few hours. Message us on WhatsApp, call, or visit one of our offices.</p>
-    <div class="contact-grid">
-      <div>
-        <div class="greet" id="greet">
-          <button class="bot-btn" type="button" aria-label="Say hello again">
-          <svg class="bot" viewBox="0 0 140 160" aria-hidden="true">
-            <ellipse class="bot-shadow" cx="70" cy="154" rx="34" ry="5" fill="rgba(255,255,255,.12)"/>
-            <g class="bot-all">
-              <line x1="70" y1="12" x2="70" y2="28" stroke="#D4D4D8" stroke-width="3" stroke-linecap="round"/>
-              <circle class="bot-ant" cx="70" cy="10" r="6" fill="#E87A1C"/>
-              <rect x="20" y="26" width="100" height="76" rx="32" fill="#F4F4F5"/>
-              <rect x="32" y="40" width="76" height="46" rx="21" fill="#111"/>
-              <g class="bot-eyes"><ellipse cx="56" cy="61" rx="6" ry="8" fill="#fff"/><ellipse cx="84" cy="61" rx="6" ry="8" fill="#fff"/></g>
-              <path d="M61 74q9 7 18 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <circle cx="42" cy="76" r="4" fill="#E87A1C" opacity=".55"/><circle cx="98" cy="76" r="4" fill="#E87A1C" opacity=".55"/>
-              <rect x="27" y="110" width="13" height="28" rx="6.5" fill="#D4D4D8"/>
-              <g class="bot-arm"><rect x="100" y="84" width="13" height="32" rx="6.5" fill="#D4D4D8"/><circle cx="106.5" cy="84" r="8" fill="#F4F4F5"/></g>
-              <rect x="42" y="104" width="56" height="42" rx="18" fill="#F4F4F5"/>
-              <path d="M70 132s-9-5.2-9-11a5 5 0 0 1 9-2.6 5 5 0 0 1 9 2.6c0 5.8-9 11-9 11z" fill="#E87A1C"/>
-            </g>
-          </svg>
-          </button>
-          <div class="bubble" aria-live="polite"><span id="greetText"></span><i class="caret" aria-hidden="true"></i></div>
-        </div>
-        <div class="quick rv">
-          <a class="wa wa-link" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><b>WhatsApp</b><span class="wa-num"></span></a>
-          <a href="tel:+92812829900"><svg aria-hidden="true"><use href="#i-phone"/></svg><b>Call</b><span>+92 81 2829900<br>0323 8081425</span></a>
-          <a href="mailto:contact@valtorencore.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><b>Email</b><span>contact@valtorencore.com</span></a>
-        </div>
-      </div>
-      <div class="offices">
-          <div class="office rv"><svg aria-hidden="true"><use href="#i-pin"/></svg><b>Islamabad office</b><address>4A, 2nd Floor, Al-Malik Center, Jinnah Avenue, Blue Area, Islamabad</address><a href="https://www.google.com/maps/search/?api=1&amp;query=Al-Malik+Center+Jinnah+Avenue+Blue+Area+Islamabad" target="_blank" rel="noopener">Open in Google Maps</a></div>
-          <div class="office rv"><svg aria-hidden="true"><use href="#i-pin"/></svg><b>Karachi office</b><address>Ground Floor A1-198, Railway Society, Opp. Expo Center, Block-13A, Gulshan-e-Iqbal, Karachi</address><a href="https://www.google.com/maps/search/?api=1&amp;query=Railway+Society+Block+13A+Gulshan-e-Iqbal+Karachi" target="_blank" rel="noopener">Open in Google Maps</a></div>
-          <div class="office rv"><svg aria-hidden="true"><use href="#i-pin"/></svg><b>Quetta office</b><address>1A, 2nd Floor, Block 4, Olive Corporate Center, GPO Chowk, Quetta, Balochistan</address><a href="https://www.google.com/maps/search/?api=1&amp;query=Olive+Corporate+Center+GPO+Chowk+Quetta" target="_blank" rel="noopener">Open in Google Maps</a></div>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
-<footer class="ftr">
+<footer class="ftr" id="contact">
   <div class="wrap">
     <div class="ftr-grid">
       <div>
